@@ -1,9 +1,10 @@
-import imgOfiii from "../assets/8a62e9ff2fe1da9a41926bcf268902ead07ad166.png";
-import imgLiTvApp from "../assets/06bb6108643a5a0a4fcb03bae897681f7d1851e0.png";
-import imgLiTvAppleTv from "../assets/f6ec8e0762b31401e3ac9b897c0dc55759bb6dab.png";
-import imgLiTvMsite from "../assets/4c279b359fa42567b00519de1af94ada107feb0d.png";
-import imgEding from "../assets/12531b9b31a0cfcac0e25ea86aa44e0411fa1c88.png";
-import imgLiTvDS from "../assets/bd6e3ed1f8cd89f592864039953e1566819ee0dd.png";
+import imgLiTvAppMockup from "../assets/litv-app-hero.png";
+import imgOfiii from "../assets/cover-ofiii-ctv.png";
+import imgLiTvApp from "../assets/cover-litv-app.png";
+import imgLiTvAppleTv from "../assets/cover-litv-appletv.png";
+import imgLiTvMsite from "../assets/cover-litv-msite.png";
+import imgEding from "../assets/cover-eding.png";
+import imgLiTvDS from "../assets/cover-litv-ds.png";
 
 export interface Project {
   id: string;

@@ -1,17 +1,50 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  User,
-  Target,
-  TrendingUp,
-  Users,
-  Lightbulb,
-  MessageSquare,
-  CheckCircle,
-} from "lucide-react";
-import { Project } from "../../data/projects";
+import { useState } from 'react';
+import { NextProjectCard } from './NextProjectCard';
+import { CaseStudyHero } from './CaseStudyHero';
+import { GoToTop } from '../ui/GoToTop';
+import { useReveal } from '../../hooks/useReveal';
+import { motion } from 'framer-motion';
+import { Project } from '../../data/projects';
+import '../../styles/cs-base.css';
+import '../../styles/litv-case-study.css';
+
+// ── Available images ────────────────────────────────────────────────────────
+import imgHero from '../../assets/litv-app/LiTV-APP-Hero.png';
+import imgMsite from '../../assets/litv-app/Msite-image.png';
+import imgOldApp1 from '../../assets/litv-app/old-app-1.png';
+import imgOldApp2 from '../../assets/litv-app/old-app-2.png';
+import imgOldApp3 from '../../assets/litv-app/old-app-3.png';
+import imgOldApp4 from '../../assets/litv-app/old-app-4.png';
+import imgLogoYT from '../../assets/litv-app/logo-youtube.png';
+import imgLogoIQ from '../../assets/litv-app/logo-iqiyi.png';
+import imgLogoMV from '../../assets/litv-app/logo-myvideo.png';
+import imgWireframe from '../../assets/litv-app/app-wireframe.png';
+import imgOldIPad1 from '../../assets/litv-app/old-iPad-1.png';
+import imgTabletSpec from '../../assets/litv-app/tablet-detail-page-ui-spec.png';
+import imgIPadSpec from '../../assets/litv-app/iPad-detail-page-ui-spec.png';
+import imgCompareVODOld from '../../assets/litv-app/compare-vod-old.png';
+import imgCompareVODNew from '../../assets/litv-app/compare-vod-new.png';
+import imgCompareChOld from '../../assets/litv-app/compare-ch-old.gif';
+import imgCompareChNew from '../../assets/litv-app/compare-ch-new.png';
+import imgInteractionWireframe from '../../assets/litv-app/interaction-wireframe.png';
+import imgChannelSpecial from '../../assets/litv-app/channel-special.png';
+import imgChannelSpecialFlow from '../../assets/litv-app/channel-special-flow.png';
+import imgInteractionGif from '../../assets/litv-app/interaction.gif';
+import imgPhoneMask from '../../assets/litv-app/phone-mask.png';
+import imgPlayerIdentifyFlow from '../../assets/litv-app/player-identify-flow.png';
+import imgOsdOld from '../../assets/litv-app/old-OSD.png';
+import imgOsdNew from '../../assets/litv-app/new-OSD.png';
+import imgBizPlayer from '../../assets/litv-app/business-img-player.png';
+import imgLogoLitv from '../../assets/litv-app/logo-litv.png';
+import imgUser1 from '../../assets/litv-app/user-1.png';
+import imgUser2 from '../../assets/litv-app/user-2.png';
+import imgUser3 from '../../assets/litv-app/user-3.png';
+import imgUser4 from '../../assets/litv-app/user-4.png';
+import imgInterview from '../../assets/litv-app/interview-sheet.png';
+import imgInterviewImg from '../../assets/litv-app/interview.png';
+import imgCoreIssue1 from '../../assets/litv-app/core-issue-1.gif';
+import imgCoreIssue2 from '../../assets/litv-app/core-issue-2.png';
+import imgCoreIssue3 from '../../assets/litv-app/core-issue-3.gif';
 
 interface LitvAppProjectProps {
   project: Project;
@@ -26,733 +59,673 @@ export function LitvAppProject({
   onNavigate,
   onProjectClick,
 }: LitvAppProjectProps) {
+
+  // ── Tab state (VOD / CH) ─────────────────────────────────────────────────
+  const [activeTab, setActiveTab] = useState<'vod' | 'ch'>('vod');
+
+  const pageRef = useReveal<HTMLDivElement>();
+
   return (
     <motion.div
+      ref={pageRef}
+      className="litv-cs-page cs-page cs-theme-light"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen bg-[#0A0A0A] text-white overflow-hidden"
+      transition={{ duration: 0.4 }}
     >
-      {/* Navigation */}
-      <button
-        onClick={() => onNavigate("home")}
-        className="fixed top-6 left-6 z-50 group flex items-center gap-2 px-5 py-2.5 bg-black/90 backdrop-blur-sm border border-white/10 rounded-full hover:border-[#EAB308] hover:bg-black transition-all duration-300 shadow-lg"
+
+      {/* ── Back to work ── */}
+      <div className="cs-topbar">
+        <a onClick={() => onNavigate('home')} style={{ cursor: 'pointer' }}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Back to work
+        </a>
+      </div>
+
+      <CaseStudyHero
+        eyebrow="APP UIUX design"
+        title="LiTV APP 直式播放頁"
+        meta={[
+          { label: 'Role', value: 'UI/UX Designer' },
+          { label: 'Device', value: 'iOS / Android' },
+          { label: 'Period', value: '2021 – 2022' },
+        ]}
       >
-        <ArrowLeft size={18} className="text-white group-hover:text-[#EAB308] transition-colors" />
-        <span className="text-sm font-medium tracking-wider text-white group-hover:text-[#EAB308] transition-colors">
-          BACK
-        </span>
-      </button>
-
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 pb-20">
-        {/* Background Gradient */}
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_30%,_rgba(234,179,8,0.15),_transparent_70%)] pointer-events-none" />
-
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="relative z-10 max-w-4xl mx-auto"
-        >
-          <div className="mb-6 flex justify-center gap-3 flex-wrap">
-            <span className="px-3 py-1 border border-white/20 rounded-full text-xs tracking-widest uppercase text-white/60">
-              Mobile App
-            </span>
-            <span className="px-3 py-1 border border-white/20 rounded-full text-xs tracking-widest uppercase text-white/60">
-              2023
-            </span>
-            <span className="px-3 py-1 border border-white/20 rounded-full text-xs tracking-widest uppercase text-white/60">
-              In Operation
-            </span>
+        <div className="reveal">
+          <div className="cs-hero-banner">
+            <img src={imgHero} alt="LiTV APP Hero" />
           </div>
+        </div>
+      </CaseStudyHero>
 
-          <h1 className="text-5xl md:text-8xl font-bold mb-6 tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white to-white/50">
-            LiTV APP
-            <br />
-            直式播放頁
-          </h1>
-
-          <p className="text-xl md:text-2xl text-white/60 max-w-2xl mx-auto font-light leading-relaxed">
-            {project.subtitle}
+      {/* ════════════════════════════════════════════════
+          01 專案目的
+          ════════════════════════════════════════════════ */}
+      <section className="section page">
+        <div className="two-col-head">
+          <h2 className="cs-h2 reveal">專案目的</h2>
+          <p className="cs-body reveal reveal-d1">
+            針對現今用戶使用型態轉變（例如通勤中）：邊觀看影片＋瀏覽其他相關內容，
+            我們期望將<strong>播放器（Player）拉出一個層級，直接將影片內容規劃在同一頁</strong>，
+            改變以往只能開啟全螢幕模式（Full screen）觀賞，使用上更為彈性。
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="mt-16 w-full max-w-5xl"
-        >
-          <img
-            src={project.coverImage}
-            alt="LiTV APP Hero"
-            className="w-full rounded-lg shadow-2xl shadow-[#EAB308]/20"
-          />
-        </motion.div>
+        <div className="bignum-row">
+          {([
+            { n: '01', t: '新增直式小 player（同步競品已有功能）' },
+            { n: '02', t: '提升宣傳影視及廣告曝光，增加收益' },
+          ] as const).map((c, i) => (
+            <div key={c.n} className={`bignum reveal${i > 0 ? ' reveal-d1' : ''}`}>
+              <div className="n">{c.n}</div>
+              <div className="t">{c.t}</div>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="cs-h3 reveal" style={{ marginTop: 56 }}>其他仍可優化之處</h3>
+        <p className="cs-body reveal">
+          原 APP 於 2015 年 2 月上架至今已超過百萬下載數，但時代演進，我們的 UI / UX 已不符合市場需求，團隊也希望此次優化可一併考量提升。
+        </p>
+
+        {/* 三張舊版截圖 */}
+        <div className="reveal" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, marginTop: 24 }}>
+          {[
+            { src: imgOldApp1, alt: '舊版截圖 1' },
+            { src: imgOldApp2, alt: '舊版截圖 2' },
+            { src: imgOldApp3, alt: '舊版截圖 3' },
+          ].map(img => (
+            <img key={img.alt} src={img.src} alt={img.alt} style={{ width: '100%', height: 'auto', display: 'block' }} />
+          ))}
+        </div>
+        <p className="cs-caption reveal">
+          舊版 LiTV APP 介面設計過時，且文字過多，導致 CTA 按鈕不明顯。
+        </p>
       </section>
 
-      {/* 專案目的 */}
-      <section className="py-24 px-6 bg-[#0A0A0A]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4 text-white">
-            <span className="w-2 h-8 bg-[#EAB308] rounded-full" />
-            專案目的 Project Purpose
-          </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6">
-                <Target size={24} />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                優化觀影體驗
-              </h3>
-              <p className="text-white/60 leading-relaxed">
-                改良既有舊版APP播放頁面，提升用戶觀影時的流暢度與操作便利性。透過重新設計播放控制介面，降低使用者的學習成本，讓觀影過程更加直覺且舒適。
-              </p>
+      {/* ════════════════════════════════════════════════
+          02 競品分析
+          ════════════════════════════════════════════════ */}
+      <section className="section page">
+        <div className="two-col-head">
+          <h2 className="cs-h2 reveal">競品分析</h2>
+          <p className="cs-body reveal reveal-d1">
+            我挑選三種不同地區的競品進行分析，他們都
+            <strong>擁有直式小播放器的功能，且在台灣有一定數量的用戶群</strong>。
+          </p>
+        </div>
+
+        <div className="compare-scroll">
+          <div className="compare reveal">
+            {/* Header row */}
+            <div className="compare-head">
+              <div className="logo-cell" />
+              {([
+                { cls: 'youtube', logo: imgLogoYT, name: 'YouTube', region: '（全球）' },
+                { cls: 'iqiyi', logo: imgLogoIQ, name: '愛奇藝 iQIYI', region: '（中國）' },
+                { cls: 'myvideo', logo: imgLogoMV, name: 'myVideo', region: '（台灣）' },
+              ] as const).map(b => (
+                <div key={b.name} className={`brand ${b.cls}`}>
+                  <div className="logo">
+                    <img src={b.logo} alt={b.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                  </div>
+                  <div className="name">{b.name}</div>
+                  <div className="region">{b.region}</div>
+                </div>
+              ))}
             </div>
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6">
-                <TrendingUp size={24} />
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                提升廣告曝光機會
-              </h3>
-              <p className="text-white/60 leading-relaxed">
-                在不干擾觀影體驗的前提下，自然地融入影音廣告，提高廣告的可見度與點擊率。透過精心設計的廣告呈現位置與時機，創造商業價值的同時維持用戶滿意度。
+
+            {/* 特色 row */}
+            <div className="compare-row">
+              <div className="rowlabel">特色</div>
+              {([
+                ['全球最大影片分享平台', '介面主推影片，簡單上手', 'Player 功能直覺'],
+                ['外觀新穎，第一屏可視性高', 'Dark mode 觀看更沉浸', '功能豐富、完善'],
+                ['介面依序排列好瀏覽', '有影片熱門標籤'],
+              ] as const).map((items, i) => (
+                <div key={i} className="compare-cell cs-small">
+                  <ul className="cs-list">{items.map((t: string) => <li key={t}>{t}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+
+            {/* 痛點 row */}
+            <div className="compare-row">
+              <div className="rowlabel">痛點</div>
+              {([
+                ['功能較單一', '廣告版位多', 'Seekbar 使用不易'],
+                ['播放正片前廣告多', '按鍵小，容易誤觸', '下載、收藏等常用功能較隱性'],
+                ['可點擊物件未做成按鈕，不易察覺且不好點擊', '集數欄位過大'],
+              ] as const).map((items, i) => (
+                <div key={i} className="compare-cell cs-small">
+                  <ul className="cs-list">{items.map((t: string) => <li key={t}>{t}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+
+            {/* 客群 row */}
+            <div className="compare-row">
+              <div className="rowlabel">客群</div>
+              {([
+                ['客群分佈較廣', '用戶黏著度高'],
+                ['年輕族群', '特定需求用戶居多（陸劇）'],
+                ['家庭族群', '電影強片租借用戶'],
+              ] as const).map((items, i) => (
+                <div key={i} className="compare-cell cs-small">
+                  <ul className="cs-list">{items.map((t: string) => <li key={t}>{t}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* ════════════════════════════════════════════════
+          03 遇到的挑戰
+          ════════════════════════════════════════════════ */}
+      <section className="section page">
+        <h2 className="cs-h2 reveal">困難與挑戰</h2>
+
+        {/* Challenge 01 */}
+        <div className="challenge-layout" style={{ marginTop: 40 }}>
+          <div className="reveal">
+            <div className="challenge-card">
+              <span className="num">01</span>
+              <span className="title">使用裝置情境不同</span>
+              <p className="cs-body">
+                為了節省開發時間，PO 希望直接套用目前 Mobile web 的 UI 架構在 APP 上，
+                但在設計時，我發現<strong>網頁一頁式瀏覽並不適合APP操作習慣</strong>。
               </p>
             </div>
           </div>
+          <div className="challenge-phone reveal reveal-d1">
+            <img src={imgMsite} alt="Mobile web 截圖" style={{ width: '80%', maxWidth: 360, height: 'auto', display: 'block', borderRadius: 12, margin: '0 auto' }} />
+            <p className="cs-caption">Mobile web 習慣一頁式上下滑動瀏覽，但套用在 APP 上並不適合。</p>
+          </div>
+        </div>
 
-          {/* 其他仍可優化之處 */}
-          <div className="mt-12 bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 md:p-12 rounded-2xl border border-[#EAB308]/20">
-            <h3 className="text-2xl font-bold mb-6 text-[#EAB308] flex items-center gap-3">
-              <Lightbulb size={28} />
-              其他仍可優化之處
-            </h3>
-            <ul className="space-y-4 text-white/70 leading-relaxed">
-              <li className="flex items-start gap-3">
-                <span className="text-[#EAB308] mt-1">•</span>
-                <span>播放清單功能的易用性提升，讓使用者能更快速地切換節目。</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#EAB308] mt-1">•</span>
-                <span>字幕顯示設定的個人化調整，包含字體大小、顏色與背景透明度。</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#EAB308] mt-1">•</span>
-                <span>觀看歷史紀錄的視覺化呈現，幫助使用者快速回到上次觀看的位置。</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#EAB308] mt-1">•</span>
-                <span>跨裝置續看功能的同步效率改善，提供更無縫的觀影體驗。</span>
-              </li>
+        <div className="solution-lead reveal"><span className="bulb">💡</span>解決</div>
+        <p className="cs-body reveal" style={{ marginBottom: 24 }}>
+          與團隊討論後，認為<span className="em-yellow">沿用舊有 Tab bar 的設計較適合 APP 操作</span>，
+          也可節省開發時間，降低用戶學習曲線。我快速繪製 Wireframe 與 PO 說明、分析利弊後獲得同意並且解決問題。
+        </p>
+
+        {/* Wireframe strip */}
+        <div className="flow-strip reveal">
+          {/* 左：手機截圖 */}
+          <div className="flow-phone-col">
+            <div className="note" style={{ fontWeight: 600, color: '#333', marginBottom: 8 }}>既有 Tab bar</div>
+            <img src={imgOldApp4} alt="舊有 Tab bar" style={{ width: 180, height: 'auto', display: 'block', borderRadius: 8 }} />
+          </div>
+
+          {/* 中：引導箭頭（desktop → / mobile ↓） */}
+          <div className="flow-arrow">
+            <span className="flow-arrow-icon flow-arrow-desktop">→</span>
+            <span className="flow-arrow-icon flow-arrow-mobile">↓</span>
+            <div style={{ fontSize: 13, color: '#555', textAlign: 'center', lineHeight: 1.6 }}>
+              套用至 Wireframe<br />與團隊討論
+            </div>
+          </div>
+
+          {/* 右：Wireframe 圖 */}
+          <img
+            src={imgWireframe}
+            alt="Wireframe 頁面規劃"
+            style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 8 }}
+          />
+        </div>
+
+        {/* Challenge 02 */}
+        <div className="challenge-layout" style={{ marginTop: 80 }}>
+          <div className="reveal">
+            <div className="challenge-card">
+              <span className="num">02</span>
+              <span className="title">平板的配置與呈現</span>
+              <p className="cs-body">
+                舊版 APP 並沒有特別規劃平板 UI，僅簡單套用手機大小的縮放，
+                需考量到 Player 16:9 比例＋內容位置，需重新規劃 Portrait、Landscape 兩種方向規格。
+              </p>
+            </div>
+          </div>
+          <div className="challenge-phone reveal reveal-d1">
+            <img src={imgOldIPad1} alt="舊版平板截圖" style={{ width: 'min(100%, 320px)', height: 'auto', display: 'block', borderRadius: 12 }} />
+            <p className="cs-caption">粗糙的套用手機切版，並未充分利用平板大螢幕的特性。</p>
+          </div>
+        </div>
+
+        <div className="solution-lead reveal"><span className="bulb">💡</span>解決</div>
+        <p className="cs-body reveal" style={{ marginBottom: 24 }}>
+          <span className="em-yellow">提出 LiTV 用戶最常使用平板尺寸作為依據</span>，重新定義平板比例，並跟 RD 討論模組彈性度。
+        </p>
+
+        <div className="tablet-grid">
+          <div className="reveal">
+            <img src={imgTabletSpec} alt="Tablet detail page UI spec" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 8 }} />
+            <p className="cs-caption">Android Tablet 16:10 (1280×800)</p>
+          </div>
+          <div className="reveal reveal-d1">
+            <img src={imgIPadSpec} alt="iPad detail page UI spec" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 8 }} />
+            <p className="cs-caption">iPad 4:3 (1024×768)</p>
+          </div>
+        </div>
+      </section>
+
+
+      {/* ════════════════════════════════════════════════
+          04 設計原則＆定義
+          ════════════════════════════════════════════════ */}
+      <section className="section page">
+        <h2 className="cs-h2 reveal" style={{ textAlign: 'center' }}>設計原則 &amp; 定義</h2>
+
+        {/* 01 重新定義資訊架構 */}
+        <div style={{ marginTop: 40 }}>
+          <div className="reveal">
+            <span className="num-xl">01</span>{' '}
+            <span className="cs-h3" style={{ display: 'inline' }}>重新定義資訊架構</span>
+          </div>
+          <p className="cs-body reveal" style={{ margin: '20px 0 16px' }}>
+            以用戶行為需求優化的<strong>「觀看 (Player)」</strong>與<strong>「內容 (Tab bar)」</strong>作為重點，
+            重新評估頁面位置與層級分配。
+          </p>
+
+          {/* Tab bar */}
+          <div className="tabs-bar reveal" role="tablist">
+            {(['vod', 'ch'] as const).map((t, i) => (
+              <button
+                key={t}
+                className={activeTab === t ? 'is-active' : ''}
+                onClick={() => setActiveTab(t)}
+              >
+                {t === 'vod' ? 'VOD 隨選影片' : 'CH 電視頻道'}
+              </button>
+            ))}
+          </div>
+
+          {/* VOD panel */}
+          <div className={`tab-panel${activeTab === 'vod' ? ' is-active' : ''}`}>
+            <div className="compare-old-new">
+              <div className="compare-old">
+                <div className="label">舊版</div>
+                <img src={imgCompareVODOld} alt="舊版 VOD" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                <div className="note">過大的海報版位，不僅擠壓下方空間，此處更是視覺重點區，需呈現更重要的資訊。</div>
+              </div>
+              <div className="arrow-big">→</div>
+              <div className="compare-new">
+                <div className="label">新版</div>
+                <img src={imgCompareVODNew} alt="新版 VOD" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 8 }} />
+              </div>
+              <div className="callouts">
+                <div className="callout">
+                  <div className="ct">1. 視覺重點化</div>
+                  Player 使用頻率高達 82％，最優先級置頂，我將 16:9 影片比例調整，能更有效的空間利用。
+                </div>
+                <div className="callout">
+                  <div className="ct">2. 文字資訊化</div>
+                  片名、播放集數、公告等重要資訊拉出，不歸類至 Tab bar 中，用戶進入頁面即可清楚看見。
+                </div>
+                <div className="callout">
+                  <div className="ct">3. Tab bar 內容化</div>
+                  依照原 Server 資料規劃，同時也優化 Gird 及 UI 元件等。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CH panel */}
+          <div className={`tab-panel${activeTab === 'ch' ? ' is-active' : ''}`}>
+            <div className="compare-old-new">
+              <div className="compare-old">
+                <div className="label">舊版行為</div>
+                <img src={imgCompareChOld} alt="舊版 CH 行為" style={{ width: '80%', height: 'auto', display: 'block' }} />
+                <div className="note">舊版流程：在列表中點選頻道，直接打橫full screen player，方向突然切換不但令用戶錯愕且難以習慣。</div>
+              </div>
+              <div className="arrow-big">→</div>
+              <div className="compare-new">
+                <div className="label">新版</div>
+                <img src={imgCompareChNew} alt="新版 CH" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              </div>
+              <div className="callouts">
+                <div className="callout">
+                  <div className="ct">1. 視覺重點化</div>
+                  對齊 VOD 版型，新增上下選台快速鍵。
+                </div>
+                <div className="callout">
+                  <div className="ct">2. 文字資訊化</div>
+                  快速取得頻道台數、名稱及播放中節目資訊。
+                </div>
+                <div className="callout">
+                  <div className="ct">3. Tab bar 內容化</div>
+                  預設在頻道列表，方便瀏覽多筆頻道資訊，更新右側 EPG icon 樣式。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── 滾動交互行為 ── */}
+        <div style={{ marginTop: 80 }}>
+          <span className="tag-black reveal">滾動交互行為</span>
+          <div className="scrollflow-layout" style={{ marginTop: 24 }}>
+            <div className="scrollflow-head">
+              <p className="cs-body reveal">
+                為了產品使用更順暢，我定義大方向的 UX 交互行為規範，列舉以下幾點：
+              </p>
+              <div className="scrollflow-card reveal">
+                <ul className="cs-list cs-body">
+                  <li>Player fixed 且不可被阻擋</li>
+                  <li>文字資訊區滑動消失後，Tab bar fixed</li>
+                  <li>避免內容過長難以返回頂部，向上滑動時先拉出文字資訊區，再捲動 Tab 內容</li>
+                </ul>
+              </div>
+            </div>
+            <div className="reveal reveal-d1">
+              <div className="phone-overlay-wrap">
+                <img src={imgInteractionGif} alt="互動情境示意" className="phone-overlay-content" />
+                <img src={imgPhoneMask} alt="" className="phone-overlay-mask" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+
+          {/* Wireframe stages */}
+          <div className="reveal">
+            <img src={imgInteractionWireframe} alt="互動行為 Wireframe" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          </div>
+          <p className="cs-caption reveal">
+            Wireframe 先定義UX行為，與 Client 端討論可行性。
+          </p>
+        </div>
+
+        {/* ── 特殊路徑規劃 ── */}
+        <div style={{ marginTop: 80 }}>
+          {/* 上排：標題 + channel-special.png */}
+          <div className="path-layout">
+            <div className="reveal">
+              <span className="tag-black">特殊路徑規劃</span>
+              <p className="cs-body" style={{ marginTop: 20 }}>
+                LiTV 的電視頻道特性，是仿傳統第四台<strong>「即開即看」</strong>的使用場景，
+                因此面對這種特殊的層級路徑，也產生<span className="u-line">UX 不一致性</span>的問題，
+                我利用 flow 規範路徑，以事先消除用戶迷失方向的風險。
+              </p>
+            </div>
+            <div className="reveal reveal-d1">
+              <img src={imgChannelSpecial} alt="頻道特殊路徑示意" style={{ width: '100%', height: 'auto', display: 'block' }} />
+            </div>
+          </div>
+          {/* 下排：channel-special-flow.png 全寬 */}
+          <div className="reveal" style={{ marginTop: 40 }}>
+            <img src={imgChannelSpecialFlow} alt="頻道特殊路徑流程" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          </div>
+        </div>
+
+        {/* ── 02 Player 邏輯 & 設計 ── */}
+        <div style={{ marginTop: 80 }}>
+          <div className="reveal">
+            <span className="num-xl">02</span>{' '}
+            <span className="cs-h3" style={{ display: 'inline' }}>Player 邏輯 &amp; 設計</span>
+          </div>
+          <p className="cs-body reveal" style={{ margin: '16px 0 8px' }}>
+            Player 觀看權限因受限於用戶身份，我製作泳道圖與團隊討論播放機制、字卡出現以及廣告曝光時機的規範。
+          </p>
+          <div className="reveal" style={{ marginTop: 18 }}>
+            <p className="cs-caption" style={{ textAlign: 'left', marginBottom: 8, marginTop: 0 }}>
+              <strong>以VOD為例</strong>　<span className="muted">*排除多裝置重複登入使用與踢出</span>
+            </p>
+            <img src={imgPlayerIdentifyFlow} alt="Player 身份識別流程" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          </div>
+        </div>
+
+        {/* ── OSD ── */}
+        <div style={{ marginTop: 80 }}>
+          <span className="tag-black reveal">OSD UI 優化</span>
+          <p className="cs-body reveal" style={{ margin: '22px 0 20px' }}>
+            競品研究的同時，發現各家 Player UI 皆採用漸層 mask 效果，大幅減少整體畫面的壓迫感，我建議團隊在這次專案中一併優化 OSD 介面，提供更佳的觀影環境給用戶。
+          </p>
+          <div className="osd-grid reveal">
+            <div className="osd-item">
+              <div className="label">舊版</div>
+              <img src={imgOsdOld} alt="舊版 OSD" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <p className="cs-caption">舊版設計是上下切分的黑底，讓人觀影時感到壓破。</p>
+            </div>
+            <div className="osd-item">
+              <div className="label">新版</div>
+              <img src={imgOsdNew} alt="新版 OSD" style={{ width: '100%', height: 'auto', display: 'block' }} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════
+          05 商業議題
+          ════════════════════════════════════════════════ */}
+      <section className="section page">
+        <h2 className="cs-h2 reveal">商業議題</h2>
+        <span className="tag-black reveal" style={{ marginTop: 18, display: 'inline-block' }}>廣告 VTR → UX 優化</span>
+
+        <p className="cs-body reveal" style={{ margin: '20px 0 28px' }}>
+          專案進行中我們面到一個議題，<span className="em-red">廣告部認為 Player 自動播放，會影響 pre-roll 廣告 VTR（完整觀看次數）</span>，擔心用戶僅先瀏覽內容，未必對此片感興趣而跳出頁面，詢問是否能改善此 UX ？
+        </p>
+        <div className="biz-grid">
+          <div className="reveal">
+            <img src={imgBizPlayer} alt="商業模式 Player 示意" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          </div>
+
+          <div className="biz-flow reveal reveal-d1">
+            <p className="cs-body" style={{ margin: '0 0 8px' }}>
+              我觀察競品針對廣告的模式：大多數是進入播放頁後自動播放廣告，主要目的是為增加曝光度；我們<strong>與廣告部門同事討論評估後，放棄曝光度，轉而提升VTR，以確保廣告業主的投放品質。</strong>
+            </p>
+            <div className="row">
+              <div className="brands">
+                <img src={imgLogoYT} alt="YouTube" style={{ height: 80, width: 'auto', display: 'block' }} />
+                <img src={imgLogoIQ} alt="iQIYI" style={{ height: 80, width: 'auto', display: 'block' }} />
+              </div>
+              <div className="arrow" />
+              <div className="out">
+                <span className="arrowlabel">自動播放影片 →</span>
+                <strong>廣告曝光 IMP</strong>
+              </div>
+            </div>
+            <div className="row">
+              <div className="brands"><img src={imgLogoLitv} alt="LiTV" style={{ height: 80, width: 'auto', display: 'block' }} /></div>
+              <div className="arrow" />
+              <div className="out">
+                <span className="arrowlabel">用戶「主動點擊」播放影片 →</span>
+                <strong>提升 廣告觀看率VTR</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════
+          06 用戶訪談
+          ════════════════════════════════════════════════ */}
+      <section className="section page">
+        <div className="int-head">
+          <h2 className="cs-h2 reveal">用戶訪談</h2>
+          <p className="cs-body reveal reveal-d1">
+            新版上架後，我在公司內進行用戶反饋的訪談會議，同時也針對需優化項目對用戶做測試、提問，避免挑選已熟悉產品同事們，我們篩選各部門較無接觸產品相關或新進同仁進行訪問。
+          </p>
+        </div>
+        <img src={imgInterview} alt="訪談紀錄表" className="reveal" style={{ width: '100%', height: 'auto', display: 'block' }} />
+        <p className="cs-caption reveal">↑ 當時訪談的其中一頁紀錄 (保密模糊處理)</p>
+
+        <div className="dot-yellow reveal" style={{ marginTop: 56 }}>訪談者背景</div>
+        <div className="int-bg">
+          <div className="int-bg-card reveal">
+            <div><span className="ic">👥</span><strong>6 位</strong>（男:女 = 1:5）</div>
+            <ul className="cs-list">
+              <li>平均 25 – 43 歲</li>
+              <li> <span className="em-red">3 位是新進同事，對原產品還不太熟悉</span></li>
+              <li>皆有 <span className="em-red">使用其他影音 APP 的經驗</span></li>
+            </ul>
+          </div>
+          <div className="reveal reveal-d1">
+            <img src={imgInterviewImg} alt="訪談情境" style={{ width: '100%', height: 'auto', display: 'block' }} />
+          </div>
+        </div>
+
+        <div className="dot-yellow reveal" style={{ marginTop: 64 }}>測試目的</div>
+        <div className="purpose-row" style={{ marginTop: 20 }}>
+          <div className="purpose-item reveal">
+            <div className="purpose-card">
+              <div className="num">01</div>
+              <div className="pt">印象 &amp; 互動觀察</div>
+            </div>
+            <div className="purpose-arrow" />
+            <ul className="purpose-list cs-list">
+              <li><strong>最優先需求（下意識操作）</strong></li>
+              <li>觀察裝置使用的習慣 (慣用手、實體按鍵操作)</li>
+              <li>無提示下，操作是否符合預期</li>
+            </ul>
+          </div>
+          <div className="purpose-item reveal reveal-d1">
+            <div className="purpose-card">
+              <div className="num">02</div>
+              <div className="pt">痛點察覺</div>
+            </div>
+            <div className="purpose-arrow" />
+            <ul className="purpose-list cs-list">
+              <li>透過任務獲得用戶直覺操作的數據</li>
+              <li>是否有其他隱性痛點</li>
             </ul>
           </div>
         </div>
-      </section>
 
-      {/* 設計流程 */}
-      <section className="py-24 px-6 bg-[#0D0D0D]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-16 flex items-center gap-4 text-white">
-            <span className="w-2 h-8 bg-[#EAB308] rounded-full" />
-            設計流程 Design Process
-          </h2>
+        {/* 核心問題 */}
+        <div className="core-block">
+          <span className="tag-black reveal">核心問題</span>
 
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#EAB308] via-[#EAB308]/50 to-transparent" />
-
-            <div className="space-y-16">
-              {/* Step 1 */}
-              <div className="relative flex flex-col md:flex-row items-start gap-8">
-                <div className="md:w-1/2 md:text-right md:pr-12">
-                  <div className="inline-block bg-[#151515] p-6 rounded-2xl border border-white/5 hover:border-[#EAB308]/30 transition-colors">
-                    <div className="flex items-center gap-3 mb-4 md:justify-end">
-                      <h3 className="text-xl font-bold text-white">研究與分析</h3>
-                      <div className="w-10 h-10 bg-[#EAB308] rounded-full flex items-center justify-center text-black font-bold">
-                        1
-                      </div>
-                    </div>
-                    <p className="text-white/60">
-                      深入了解既有播放頁的使用數據與用戶反饋，分析競品的播放介面設計，找出改善的方向與機會點。
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-[#EAB308] rounded-full border-4 border-[#0D0D0D]" />
-                <div className="md:w-1/2" />
-              </div>
-
-              {/* Step 2 */}
-              <div className="relative flex flex-col md:flex-row items-start gap-8">
-                <div className="md:w-1/2" />
-                <div className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-[#EAB308] rounded-full border-4 border-[#0D0D0D]" />
-                <div className="md:w-1/2 md:pl-12">
-                  <div className="inline-block bg-[#151515] p-6 rounded-2xl border border-white/5 hover:border-[#EAB308]/30 transition-colors">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 bg-[#EAB308] rounded-full flex items-center justify-center text-black font-bold">
-                        2
-                      </div>
-                      <h3 className="text-xl font-bold text-white">概念發想</h3>
-                    </div>
-                    <p className="text-white/60">
-                      基於研究結果，發想多種播放頁的可能配置方案，平衡商業需求與使用者體驗，確保廣告與內容的和諧共存。
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Step 3 */}
-              <div className="relative flex flex-col md:flex-row items-start gap-8">
-                <div className="md:w-1/2 md:text-right md:pr-12">
-                  <div className="inline-block bg-[#151515] p-6 rounded-2xl border border-white/5 hover:border-[#EAB308]/30 transition-colors">
-                    <div className="flex items-center gap-3 mb-4 md:justify-end">
-                      <h3 className="text-xl font-bold text-white">設計開發</h3>
-                      <div className="w-10 h-10 bg-[#EAB308] rounded-full flex items-center justify-center text-black font-bold">
-                        3
-                      </div>
-                    </div>
-                    <p className="text-white/60">
-                      製作高擬真度的設計稿與互動原型，與開發團隊密切協作，確保設計的可行性與技術實現的品質。
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-[#EAB308] rounded-full border-4 border-[#0D0D0D]" />
-                <div className="md:w-1/2" />
-              </div>
-
-              {/* Step 4 */}
-              <div className="relative flex flex-col md:flex-row items-start gap-8">
-                <div className="md:w-1/2" />
-                <div className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-[#EAB308] rounded-full border-4 border-[#0D0D0D]" />
-                <div className="md:w-1/2 md:pl-12">
-                  <div className="inline-block bg-[#151515] p-6 rounded-2xl border border-white/5 hover:border-[#EAB308]/30 transition-colors">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 bg-[#EAB308] rounded-full flex items-center justify-center text-black font-bold">
-                        4
-                      </div>
-                      <h3 className="text-xl font-bold text-white">測試迭代</h3>
-                    </div>
-                    <p className="text-white/60">
-                      進行 A/B 測試與使用者測試，收集真實用戶的反饋數據，持續優化介面細節，直到達到最佳的體驗平衡點。
-                    </p>
-                  </div>
-                </div>
+          {/* 01 — core-issue-1 */}
+          <div className="core-row" style={{ marginTop: 28 }}>
+            <div className="core-text reveal">
+              <span className="num">01</span>
+              <span className="title">點擊範圍不明確</span>
+              <p className="cs-body">
+                節目列表有 2 種功能「簡介」、「播放」觸發範圍，雖然使用icon作為播放鍵，但我們仍<strong>擔憂用戶會慣性以為點選整個欄位可播放</strong>，因此需訪談數據才能證實修改的必要性。
+              </p>
+              <div className="arrow-down">↓</div>
+              <div className="obs-box">
+                <div className="lab">透過任務觀察：</div>
+                <p className="cs-small t">執行簡單的任務，例：「請播放 14:00 的節目」，觀察用戶操作並詢問結果是否為受訪者預期？</p>
               </div>
             </div>
+            <div className="reveal reveal-d1">
+              <div className="phone-overlay-wrap">
+                <img src={imgCoreIssue1} alt="核心問題 1" className="phone-overlay-content" />
+                <img src={imgPhoneMask} alt="" className="phone-overlay-mask" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+          <div className="tip-card reveal">
+            <div className="tt"><span className="st">★</span>建議改善</div>
+            <ol className="cs-list cs-small">
+              <li>6 成的訪談者對節目簡介不是很在意，認為刪掉也可以，將功能重點放在「播放」為主。</li>
+              <li>建議加上左、右側欄位的分割線，讓用戶認知：兩者點擊會出現有不同結果。</li>
+            </ol>
+          </div>
+
+          {/* 02 */}
+          <div className="core-row is-reversed" style={{ marginTop: 56 }}>
+            <div className="reveal">
+              <img src={imgCoreIssue2} alt="頻道選台器" style={{ width: 'min(100%, 260px)', borderRadius: 8, justifySelf: 'center', display: 'block' }} />
+            </div>
+            <div className="core-text reveal reveal-d1">
+              <span className="num" style={{ color: '#d9d9d9' }}>02</span>
+              <span className="title">頻道選台器</span>
+              <p className="cs-body">
+                為了優化選台器介面，將 OK 鍵移除，並把用於秒數預設為輸入不足需要時間到才觸發，
+                訪談中，我觀察到受訪者輸入完數字時，會下意識地尋找 OK 鍵，手指會停頓遲疑。
+              </p>
+              <div className="speech">
+                <div className="who">
+                  <span className="label">用戶直覺想法</span>
+                  <img src={imgUser1} alt="user 1" /></div>
+                <div className="bubble cs-small">輸入好數字後，就可以快速轉到那台了吧？</div>
+              </div>
+              <div className="speech">
+                <div className="who">
+                  <span className="label">實際行為反饋</span>
+                  <img src={imgUser2} alt="user 2" /></div>
+                <div className="bubble cs-small">恩...原來沒有 OK 鍵喔，還是再等等吧...</div>
+              </div>
+            </div>
+          </div>
+          <div className="tip-card is-centered reveal">
+            <div className="tt"><span className="st">★</span>建議改善</div>
+            <p>初衷原是精簡介面操作，模仿傳統電視自動轉台的形式，但現在多家 Smart TV 遙控器也有 OK 鍵，因此認為加入此鍵是 Nice to have 的選擇，列入 Phase 2 調整。</p>
+          </div>
+
+          {/* 03 */}
+          <div className="core-row" style={{ marginTop: 56 }}>
+            <div className="core-text reveal">
+              <span className="num" style={{ color: '#d9d9d9' }}>03</span>
+              <span className="title">影片快/倒轉按鈕</span>
+              <p className="cs-body">
+                在快/倒轉時，小尺寸的 seek bar 非常不好拖拉，我發現受訪者需將手機轉向，利用全螢幕模式調整進度，他們並未發現手勢也可操作快/倒轉。
+              </p>
+              <div className="speech">
+                <div className="who">
+                  <span className="label">實際行為反饋</span>
+                  <img src={imgUser3} alt="user 3" />
+                </div>
+                <div>
+                  <div className="bubble cs-small">這進度條有點難拖拉，我只是想倒回去看剛剛沒看到的那句台詞而已...</div>
+                </div>
+              </div>
+              <div className="speech">
+                <div className="who">
+                  <span className="label">實際行為反饋</span>
+                  <img src={imgUser4} alt="user 4" />
+                </div>
+                <div className="bubble cs-small">喔？原來連點兩下可以快/倒轉 10 秒喔？也太隱性了吧！</div>
+              </div>
+            </div>
+            <div className="reveal reveal-d1">
+              <div className="phone-overlay-wrap">
+                <img src={imgCoreIssue3} alt="核心問題 3" className="phone-overlay-content" />
+                <img src={imgPhoneMask} alt="" className="phone-overlay-mask" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+          <div className="tip-card reveal">
+            <div className="tt"><span className="st">★</span>建議改善</div>
+            <ol className="cs-list cs-small">
+              <li>重新規劃 OSD 排版，調整進度條佔比，以及檢視是否在 Player 中央加上快/倒轉按鈕。</li>
+              <li>提供新手教學 onboard 引導用戶使用手勢操作 Player 。</li>
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* 競品分析 */}
-      <section className="py-24 px-6 bg-[#0A0A0A]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4 text-white">
-            <span className="w-2 h-8 bg-[#EAB308] rounded-full" />
-            競品分析 Competitive Analysis
-          </h2>
-
-          <div className="mb-12">
-            <img
-              src="https://images.unsplash.com/photo-1723987251277-18fc0a1effd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21wZXRpdGl2ZSUyMGFuYWx5c2lzJTIwY2hhcnR8ZW58MXx8fHwxNzY0MzIyNDcwfDA&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="Competitive Analysis"
-              className="w-full rounded-2xl shadow-2xl"
-            />
+      {/* ════════════════════════════════════════════════
+          07 學習與反思
+          ════════════════════════════════════════════════ */}
+      <section className="section page">
+        <h2 className="cs-h2 reveal">學習與反思</h2>
+        <div className="reflect-grid" style={{ marginTop: 32 }}>
+          <div className="reflect-card reveal">
+            <div className="head"><span className="tag-black">商業考量與用戶之間的平衡</span></div>
+            <p className="cs-body">
+              專案主要核心目的是影音廣告的曝光與收益，廣告播放成效與 UX 友善體驗有相互牴觸時，需改變以往「使用者為中心」的概念，在兩者之間取得平衡，也是這次很難得的學習經驗。
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#151515] p-6 rounded-xl border border-white/5">
-              <h3 className="text-lg font-bold mb-3 text-[#EAB308]">Netflix</h3>
-              <p className="text-white/60 text-sm mb-4">
-                極簡化的播放控制，資訊層級清晰，廣告策略為獨立付費方案。
-              </p>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-white/40">操作便利性</span>
-                  <span className="text-[#EAB308]">★★★★★</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-white/40">視覺設計</span>
-                  <span className="text-[#EAB308]">★★★★☆</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-[#151515] p-6 rounded-xl border border-white/5">
-              <h3 className="text-lg font-bold mb-3 text-[#EAB308]">YouTube</h3>
-              <p className="text-white/60 text-sm mb-4">
-                多元化的播放選項，廣告穿插於影片中，用戶熟悉度高。
-              </p>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-white/40">操作便利性</span>
-                  <span className="text-[#EAB308]">★★★★☆</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-white/40">視覺設計</span>
-                  <span className="text-[#EAB308]">★★★☆☆</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-[#151515] p-6 rounded-xl border border-white/5">
-              <h3 className="text-lg font-bold mb-3 text-[#EAB308]">Disney+</h3>
-              <p className="text-white/60 text-sm mb-4">
-                品牌風格強烈，介面友善，適合全齡層使用，內容分類明確。
-              </p>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-white/40">操作便利性</span>
-                  <span className="text-[#EAB308]">★★★★☆</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-white/40">視覺設計</span>
-                  <span className="text-[#EAB308]">★★★★★</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 bg-gradient-to-r from-[#EAB308]/10 to-transparent p-8 rounded-2xl border-l-4 border-[#EAB308]">
-            <h3 className="text-xl font-bold mb-4 text-white">關鍵洞察</h3>
-            <p className="text-white/70 leading-relaxed">
-              競品普遍專注於無廣告或付費訂閱模式，而 LiTV 需要在免費內容與廣告營收間找到平衡。我們的挑戰在於：如何設計一個既能展示廣告，又不會過度干擾觀影體驗的播放介面，同時保持操作的直覺性與流暢度。
+          <div className="reflect-card reveal reveal-d1">
+            <div className="head"><span className="tag-black">用戶其他反饋</span></div>
+            <p className="cs-body">
+              在訪問途中，會有很多驚喜地發現，受訪者對於其他競品有不同的使用觀點會主動分享給我們，也讓我覺得很有趣，會更深度思考「為什麼競品會採用這樣的模式？」、「原來字面上的功能，對於不同使用者的定義是有差異性」，反覆細品各家功能的隱藏含義。
             </p>
           </div>
         </div>
       </section>
 
-      {/* 困難與挑戰 */}
-      <section className="py-24 px-6 bg-[#0D0D0D]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-16 flex items-center gap-4 justify-center text-white">
-            <span className="w-2 h-8 bg-[#EAB308] rounded-full" />
-            困難與挑戰 Challenges
-          </h2>
+      <NextProjectCard nextProject={nextProject} onProjectClick={onProjectClick} />
+      <GoToTop />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6 text-xl font-bold">
-                01
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                商業與體驗的拉扯
-              </h3>
-              <p className="text-white/60">
-                如何在增加廣告曝光率的同時，不讓使用者感到被過度打擾，需要精準拿捏廣告出現的時機與呈現方式。
-              </p>
-            </div>
-
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6 text-xl font-bold">
-                02
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                跨平台一致性
-              </h3>
-              <p className="text-white/60">
-                iOS 與 Android 系統的設計規範不同，需要建立統一的設計語言，同時尊重各平台的原生特性與使用習慣。
-              </p>
-            </div>
-
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6 text-xl font-bold">
-                03
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                多種螢幕尺寸適配
-              </h3>
-              <p className="text-white/60">
-                從小尺寸手機到平板裝置，需要確保播放控制元件在各種螢幕下都能保持良好的可觸及性與視覺平衡。
-              </p>
-            </div>
-
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6 text-xl font-bold">
-                04
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                直式與橫式切換
-              </h3>
-              <p className="text-white/60">
-                使用者在直式瀏覽與橫式全螢幕觀看之間切換時，需要保持操作邏輯的連貫性，減少認知負擔。
-              </p>
-            </div>
-
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6 text-xl font-bold">
-                05
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                舊版用戶的適應期
-              </h3>
-              <p className="text-white/60">
-                改版後需要協助既有用戶適應新的介面佈局，透過引導設計與漸進式改版降低學習曲線。
-              </p>
-            </div>
-
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5 hover:border-[#EAB308]/50 transition-colors">
-              <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308] mb-6 text-xl font-bold">
-                06
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">
-                效能與流暢度
-              </h3>
-              <p className="text-white/60">
-                在加載廣告內容的同時，確保影片播放不受影響，需要與工程團隊緊密合作優化載入機制。
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 設計原則＆定義 */}
-      <section className="py-24 px-6 bg-[#0A0A0A]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4 text-white">
-            <span className="w-2 h-8 bg-[#EAB308] rounded-full" />
-            設計原則＆定義 Design Principles
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            <div className="bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 rounded-2xl border border-[#EAB308]/20">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-[#EAB308] rounded-full flex items-center justify-center">
-                  <CheckCircle size={24} className="text-black" />
-                </div>
-                <h3 className="text-2xl font-bold text-white">簡潔優先</h3>
-              </div>
-              <p className="text-white/70 leading-relaxed">
-                保持介面元素的最小化，只在需要時顯示控制選項，讓觀影內容成為視覺焦點，減少不必要的干擾與資訊負載。
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 rounded-2xl border border-[#EAB308]/20">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-[#EAB308] rounded-full flex items-center justify-center">
-                  <Target size={24} className="text-black" />
-                </div>
-                <h3 className="text-2xl font-bold text-white">觸控友善</h3>
-              </div>
-              <p className="text-white/70 leading-relaxed">
-                所有可互動元件的點擊區域至少為 44x44pt，確保在移動中或單手操作時也能精準點擊，提升操作的容錯率。
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 rounded-2xl border border-[#EAB308]/20">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-[#EAB308] rounded-full flex items-center justify-center">
-                  <Lightbulb size={24} className="text-black" />
-                </div>
-                <h3 className="text-2xl font-bold text-white">即時反饋</h3>
-              </div>
-              <p className="text-white/70 leading-relaxed">
-                每個操作都提供清晰的視覺回饋，如播放/暫停的動畫、進度條的即時更新，讓使用者明確知道系統的當前狀態。
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 rounded-2xl border border-[#EAB308]/20">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-[#EAB308] rounded-full flex items-center justify-center">
-                  <Users size={24} className="text-black" />
-                </div>
-                <h3 className="text-2xl font-bold text-white">無障礙設計</h3>
-              </div>
-              <p className="text-white/70 leading-relaxed">
-                支援 VoiceOver 與字幕功能，確保不同需求的使用者都能順利使用播放功能，符合 WCAG 2.1 AA 級標準。
-              </p>
-            </div>
-          </div>
-
-          {/* Business Issues - 廣告VTR議題 */}
-          <div className="bg-gradient-to-br from-[#EAB308]/10 via-[#151515] to-[#0A0A0A] p-10 md:p-12 rounded-3xl border border-[#EAB308]/30">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-16 h-16 bg-[#EAB308] rounded-2xl flex items-center justify-center">
-                <TrendingUp size={32} className="text-black" />
-              </div>
-              <div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                  Business Issues
-                </h3>
-                <p className="text-[#EAB308]">廣告VTR議題</p>
-              </div>
-            </div>
-
-            <div className="space-y-6 text-white/70 leading-relaxed">
-              <p>
-                VTR (View Through Rate) 是衡量影音廣告效益的核心指標，代表廣告被完整觀看的比例。在舊版播放頁中，廣告的 VTR 表現未達預期，主要原因包括：
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div className="bg-[#0A0A0A]/50 p-6 rounded-xl border border-[#EAB308]/10">
-                  <h4 className="text-white font-bold mb-3 flex items-center gap-2">
-                    <span className="text-[#EAB308]">▸</span>
-                    廣告位置不明確
-                  </h4>
-                  <p className="text-sm">
-                    使用者無法預期廣告何時出現，導致跳過率提高，影響廣告主的投放意願。
-                  </p>
-                </div>
-                <div className="bg-[#0A0A0A]/50 p-6 rounded-xl border border-[#EAB308]/10">
-                  <h4 className="text-white font-bold mb-3 flex items-center gap-2">
-                    <span className="text-[#EAB308]">▸</span>
-                    跳過按鈕過於明顯
-                  </h4>
-                  <p className="text-sm">
-                    舊版設計中，跳過廣告的按鈕過於突出，使用者第一時間就會點擊跳過，降低廣告曝光效益。
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-[#EAB308]/20 p-6 rounded-xl border-l-4 border-[#EAB308]">
-                <h4 className="text-white font-bold mb-3">解決方案</h4>
-                <p>
-                  重新設計廣告呈現邏輯，在不影響觀影體驗的前提下，優化廣告的曝光時機與呈現方式。透過數據驅動的設計決策，我們將廣告融入自然的觀影流程中，並設定合理的等待時間後才顯示跳過選項，成功提升 VTR 達 <span className="text-[#EAB308] font-bold">35%</span>。
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 用戶訪談 */}
-      <section className="py-24 px-6 bg-[#0D0D0D]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4 text-white">
-            <span className="w-2 h-8 bg-[#EAB308] rounded-full" />
-            用戶訪談 User Interviews
-          </h2>
-
-          <div className="mb-12">
-            <img
-              src="https://images.unsplash.com/photo-1693044216415-e2c1d759ed62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx1c2VyJTIwaW50ZXJ2aWV3JTIwZGVzaWdufGVufDF8fHx8MTc2NDMyMjQ2OXww&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="User Interviews"
-              className="w-full rounded-2xl shadow-2xl"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308]">
-                  <MessageSquare size={24} />
-                </div>
-                <h3 className="text-xl font-bold text-white">訪談對象</h3>
-              </div>
-              <ul className="space-y-3 text-white/70">
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>重度使用者（每週觀看 10+ 小時）：8 位</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>中度使用者（每週觀看 5-10 小時）：12 位</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>輕度使用者（每週觀看少於 5 小時）：6 位</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>年齡分佈：18-55 歲</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-[#151515] p-8 rounded-2xl border border-white/5">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-[#EAB308]/20 rounded-full flex items-center justify-center text-[#EAB308]">
-                  <Users size={24} />
-                </div>
-                <h3 className="text-xl font-bold text-white">主要發現</h3>
-              </div>
-              <ul className="space-y-3 text-white/70">
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>78% 的使用者希望能快速找到字幕設定</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>85% 的使用者在觀看時會調整進度條</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>62% 的使用者能接受適當的廣告穿插</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#EAB308] mt-1">•</span>
-                  <span>91% 的使用者重視播放畫質的穩定性</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* User Quotes */}
-          <div className="space-y-6">
-            <div className="bg-gradient-to-r from-[#EAB308]/10 to-transparent p-8 rounded-2xl border-l-4 border-[#EAB308]">
-              <p className="text-white/80 text-lg italic mb-4">
-                "我希望廣告不要突然跳出來打斷我的觀影，如果能知道什麼時候會有廣告就好了。"
-              </p>
-              <p className="text-white/40 text-sm">— 使用者 A，28歲，重度使用者</p>
-            </div>
-
-            <div className="bg-gradient-to-r from-[#EAB308]/10 to-transparent p-8 rounded-2xl border-l-4 border-[#EAB308]">
-              <p className="text-white/80 text-lg italic mb-4">
-                "舊版的控制按鈕太小了，我常常點錯，尤其是在公車上單手操作的時候。"
-              </p>
-              <p className="text-white/40 text-sm">— 使用者 B，35歲，中度使用者</p>
-            </div>
-
-            <div className="bg-gradient-to-r from-[#EAB308]/10 to-transparent p-8 rounded-2xl border-l-4 border-[#EAB308]">
-              <p className="text-white/80 text-lg italic mb-4">
-                "我很喜歡可以直接在播放頁看到下一集的預覽，這樣我就不用退出去再選。"
-              </p>
-              <p className="text-white/40 text-sm">— 使用者 C，22歲，重度使用者</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 學習與反思 */}
-      <section className="py-24 px-6 bg-[#0A0A0A]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4 text-white">
-            <span className="w-2 h-8 bg-[#EAB308] rounded-full" />
-            學習與反思 Learnings & Reflections
-          </h2>
-
-          <div className="space-y-8">
-            <div className="bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 md:p-10 rounded-2xl border border-white/5">
-              <h3 className="text-2xl font-bold text-[#EAB308] mb-6 flex items-center gap-3">
-                <Lightbulb size={28} />
-                數據驅動的重要性
-              </h3>
-              <p className="text-white/70 leading-relaxed mb-4">
-                這個專案讓我深刻體會到，設計決策不能只憑直覺，必須建立在真實的使用數據與用戶反饋之上。透過 A/B 測試，我們發現某些我們自認為「好」的設計，實際上並未獲得使用者青睞。
-              </p>
-              <p className="text-white/70 leading-relaxed">
-                例如，我們原本希望將所有控制選項都集中在底部，但測試數據顯示，使用者更習慣在畫面中央點擊來顯示控制介面。這個發現讓我們調整了互動模式，最終大幅提升了操作滿意度。
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 md:p-10 rounded-2xl border border-white/5">
-              <h3 className="text-2xl font-bold text-[#EAB308] mb-6 flex items-center gap-3">
-                <Users size={28} />
-                跨部門協作的挑戰
-              </h3>
-              <p className="text-white/70 leading-relaxed mb-4">
-                播放頁的改版涉及產品、設計、開發、廣告業務等多個團隊，每個團隊都有各自的優先級與考量。學會在不同利益關係人之間找到平衡點，是這次專案最大的挑戰之一。
-              </p>
-              <p className="text-white/70 leading-relaxed">
-                我學會了用更具體的數據與原型來溝通設計理念，而不是只用抽象的描述。這不僅幫助我們快速達成共識，也讓最終產出更貼近各方的期待。
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#151515] to-[#0A0A0A] p-8 md:p-10 rounded-2xl border border-white/5">
-              <h3 className="text-2xl font-bold text-[#EAB308] mb-6 flex items-center gap-3">
-                <Target size={28} />
-                商業與體驗的平衡藝術
-              </h3>
-              <p className="text-white/70 leading-relaxed mb-4">
-                身為設計師，我們常常希望創造最完美的使用者體驗，但現實是，商業目標同樣重要。如何在提升廣告 VTR 的同時，不讓使用者感到被冒犯或打擾，需要非常細緻的設計思考。
-              </p>
-              <p className="text-white/70 leading-relaxed">
-                透過這個專案，我學會了將商業目標轉化為設計問題來思考：「如何讓使用者願意觀看廣告？」而不是「如何強迫使用者看廣告？」這個思維的轉變，讓我們找到了更好的解決方案。
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#EAB308]/10 via-[#151515] to-[#0A0A0A] p-10 rounded-2xl border border-[#EAB308]/30">
-              <h3 className="text-2xl font-bold text-white mb-6">未來展望</h3>
-              <p className="text-white/70 leading-relaxed mb-6">
-                雖然這次改版已經取得不錯的成效，但我認為仍有持續優化的空間：
-              </p>
-              <ul className="space-y-3 text-white/70">
-                <li className="flex items-start gap-3">
-                  <span className="text-[#EAB308] mt-1 text-xl">→</span>
-                  <span>導入個人化推薦演算法，在播放結束後推薦更符合使用者喜好的內容。</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#EAB308] mt-1 text-xl">→</span>
-                  <span>優化手勢操作，例如雙擊快轉/倒退、滑動調整亮度與音量等。</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#EAB308] mt-1 text-xl">→</span>
-                  <span>持續收集使用數據，迭代優化廣告呈現策略，找到最佳的平衡點。</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Project Stats */}
-      <section className="py-24 px-6 bg-[#0D0D0D]">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center text-white">
-            專案成果 Results
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-[#EAB308] mb-4">
-                35%
-              </div>
-              <p className="text-white/60">廣告 VTR 提升</p>
-            </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-[#EAB308] mb-4">
-                28%
-              </div>
-              <p className="text-white/60">播放頁停留時間增加</p>
-            </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-[#EAB308] mb-4">
-                4.2
-              </div>
-              <p className="text-white/60">使用者滿意度評分</p>
-            </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-[#EAB308] mb-4">
-                -15%
-              </div>
-              <p className="text-white/60">跳過廣告率降低</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Next Project */}
-      <div
-        className="w-full bg-neutral-900 text-white py-32 cursor-pointer group relative overflow-hidden"
-        onClick={() => onProjectClick(nextProject.id)}
-      >
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={nextProject.coverImage}
-            className="w-full h-full object-cover blur-lg group-hover:scale-105 transition-transform duration-700"
-            alt="Next project"
-          />
-        </div>
-        <div className="absolute inset-0 bg-black/60" />
-
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <p className="text-[#EAB308] mb-4 text-sm uppercase tracking-widest font-bold">
-            Next Project
-          </p>
-          <h2 className="text-4xl md:text-6xl font-bold mb-8 group-hover:text-white transition-colors">
-            {nextProject.title}
-          </h2>
-          <div className="inline-flex items-center gap-3 border-b border-[#EAB308] pb-1 group-hover:border-white transition-colors">
-            <span className="text-lg">View Case Study</span>
-            <ArrowRight
-              size={20}
-              className="text-[#EAB308] group-hover:text-white transition-colors"
-            />
-          </div>
-        </div>
-      </div>
     </motion.div>
   );
 }

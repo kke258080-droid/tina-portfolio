@@ -1,71 +1,9 @@
-
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
-import path from 'path';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/tina-portfolio/',
   plugins: [react()],
-  resolve: {
-    extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
-    alias: {
-      'vaul@1.1.2': 'vaul',
-      'sonner@2.0.3': 'sonner',
-      'recharts@2.15.2': 'recharts',
-      'react-resizable-panels@2.1.7': 'react-resizable-panels',
-      'react-hook-form@7.55.0': 'react-hook-form',
-      'react-day-picker@8.10.1': 'react-day-picker',
-      'next-themes@0.4.6': 'next-themes',
-      'lucide-react@0.487.0': 'lucide-react',
-      'input-otp@1.4.2': 'input-otp',
-      'figma:asset/f6ec8e0762b31401e3ac9b897c0dc55759bb6dab.png': path.resolve(__dirname, './src/assets/f6ec8e0762b31401e3ac9b897c0dc55759bb6dab.png'),
-      'figma:asset/bf83271df3098fa4013d61f4fb4aaf67e56815ed.png': path.resolve(__dirname, './src/assets/bf83271df3098fa4013d61f4fb4aaf67e56815ed.png'),
-      'figma:asset/bd6e3ed1f8cd89f592864039953e1566819ee0dd.png': path.resolve(__dirname, './src/assets/bd6e3ed1f8cd89f592864039953e1566819ee0dd.png'),
-      'figma:asset/8a62e9ff2fe1da9a41926bcf268902ead07ad166.png': path.resolve(__dirname, './src/assets/8a62e9ff2fe1da9a41926bcf268902ead07ad166.png'),
-      'figma:asset/61d0a6ca2e1d4c81ddf58561114c855d488a4aa7.png': path.resolve(__dirname, './src/assets/61d0a6ca2e1d4c81ddf58561114c855d488a4aa7.png'),
-      'figma:asset/4c279b359fa42567b00519de1af94ada107feb0d.png': path.resolve(__dirname, './src/assets/4c279b359fa42567b00519de1af94ada107feb0d.png'),
-      'figma:asset/32ba256f920b87226a3e2439c10f95b6405784fb.png': path.resolve(__dirname, './src/assets/32ba256f920b87226a3e2439c10f95b6405784fb.png'),
-      'figma:asset/12531b9b31a0cfcac0e25ea86aa44e0411fa1c88.png': path.resolve(__dirname, './src/assets/12531b9b31a0cfcac0e25ea86aa44e0411fa1c88.png'),
-      'figma:asset/06bb6108643a5a0a4fcb03bae897681f7d1851e0.png': path.resolve(__dirname, './src/assets/06bb6108643a5a0a4fcb03bae897681f7d1851e0.png'),
-      'figma:asset/0472eeab30e68654e81cfcff4f6ad589e2034ccf.png': path.resolve(__dirname, './src/assets/0472eeab30e68654e81cfcff4f6ad589e2034ccf.png'),
-      'embla-carousel-react@8.6.0': 'embla-carousel-react',
-      'cmdk@1.1.1': 'cmdk',
-      'class-variance-authority@0.7.1': 'class-variance-authority',
-      '@radix-ui/react-tooltip@1.1.8': '@radix-ui/react-tooltip',
-      '@radix-ui/react-toggle@1.1.2': '@radix-ui/react-toggle',
-      '@radix-ui/react-toggle-group@1.1.2': '@radix-ui/react-toggle-group',
-      '@radix-ui/react-tabs@1.1.3': '@radix-ui/react-tabs',
-      '@radix-ui/react-switch@1.1.3': '@radix-ui/react-switch',
-      '@radix-ui/react-slot@1.1.2': '@radix-ui/react-slot',
-      '@radix-ui/react-slider@1.2.3': '@radix-ui/react-slider',
-      '@radix-ui/react-separator@1.1.2': '@radix-ui/react-separator',
-      '@radix-ui/react-select@2.1.6': '@radix-ui/react-select',
-      '@radix-ui/react-scroll-area@1.2.3': '@radix-ui/react-scroll-area',
-      '@radix-ui/react-radio-group@1.2.3': '@radix-ui/react-radio-group',
-      '@radix-ui/react-progress@1.1.2': '@radix-ui/react-progress',
-      '@radix-ui/react-popover@1.1.6': '@radix-ui/react-popover',
-      '@radix-ui/react-navigation-menu@1.2.5': '@radix-ui/react-navigation-menu',
-      '@radix-ui/react-menubar@1.1.6': '@radix-ui/react-menubar',
-      '@radix-ui/react-label@2.1.2': '@radix-ui/react-label',
-      '@radix-ui/react-hover-card@1.1.6': '@radix-ui/react-hover-card',
-      '@radix-ui/react-dropdown-menu@2.1.6': '@radix-ui/react-dropdown-menu',
-      '@radix-ui/react-dialog@1.1.6': '@radix-ui/react-dialog',
-      '@radix-ui/react-context-menu@2.2.6': '@radix-ui/react-context-menu',
-      '@radix-ui/react-collapsible@1.1.3': '@radix-ui/react-collapsible',
-      '@radix-ui/react-checkbox@1.1.4': '@radix-ui/react-checkbox',
-      '@radix-ui/react-avatar@1.1.3': '@radix-ui/react-avatar',
-      '@radix-ui/react-aspect-ratio@1.1.2': '@radix-ui/react-aspect-ratio',
-      '@radix-ui/react-alert-dialog@1.1.6': '@radix-ui/react-alert-dialog',
-      '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
-      '@': path.resolve(__dirname, './src'),
-    },
-  },
-  build: {
-    target: 'esnext',
-    outDir: 'dist',
-  },
   server: {
-    port: 3000,
-    open: true,
+    historyApiFallback: true,  // 讓所有路徑都回傳 index.html
   },
-});
+})

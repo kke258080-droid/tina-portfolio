@@ -19,10 +19,34 @@ export function ProjectDetail({ projectId, onNavigate, onProjectClick }: Project
   const nextProjectIndex = (projectIndex + 1) % projects.length;
   const nextProject = projects[nextProjectIndex];
 
+  // Calculate previous project (loop to end if at start)
+  const prevProjectIndex = (projectIndex - 1 + projects.length) % projects.length;
+  const prevProject = projects[prevProjectIndex];
+
   // Scroll to top when project changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [projectId]);
+
+  // Keyboard navigation: PageUp / ArrowUp / ArrowLeft => previous
+  //                      PageDown / ArrowDown / ArrowRight => next
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return; // don't navigate when typing in inputs
+      }
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'ArrowDown') {
+        onProjectClick(nextProject.id);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp') {
+        onProjectClick(prevProject.id);
+      }
+    }
+
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [projectId, nextProject.id, prevProject.id, onProjectClick]);
 
   if (!project) return <div>Project not found</div>;
 

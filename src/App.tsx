@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -6,30 +6,75 @@ import { ProjectDetail } from './pages/ProjectDetail';
 import { About } from './pages/About';
 import { motion, AnimatePresence } from "framer-motion";
 
-// Simple page types
 type Page = 'home' | 'project' | 'about' | 'contact';
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('home');
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+interface HistoryState {
+  page: Page;
+  projectId: string | null;
+}
 
-  // Scroll to top whenever page or project changes
+// ── 從目前 URL 解析出初始狀態 ──────────────────────────────────────────────
+function parseURL(): HistoryState {
+  const path = window.location.pathname;
+  if (path.startsWith('/project/')) {
+    return { page: 'project', projectId: path.replace('/project/', '') };
+  }
+  if (path === '/about')   return { page: 'about',   projectId: null };
+  if (path === '/contact') return { page: 'contact', projectId: null };
+  return { page: 'home', projectId: null };
+}
+
+// ── 把狀態轉成對應的 pathname ──────────────────────────────────────────────
+function toPath(page: Page, projectId: string | null): string {
+  if (page === 'project' && projectId) return `/project/${projectId}`;
+  if (page === 'about')   return '/about';
+  if (page === 'contact') return '/contact';
+  return '/';
+}
+
+export default function App() {
+  const initial = parseURL();
+  const [currentPage, setCurrentPage]       = useState<Page>(initial.page);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(initial.projectId);
+
+  // 捲回頂部
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentPage, selectedProjectId]);
 
-  const handleNavigate = (page: string) => {
-    // Simple routing mapping
-    if (['home', 'about', 'contact'].includes(page)) {
-      setCurrentPage(page as Page);
-      if (page === 'home') setSelectedProjectId(null);
-    }
-  };
+  // ── 監聽瀏覽器上一頁 / 下一頁 ──────────────────────────────────────────
+  useEffect(() => {
+    const onPopState = (e: PopStateEvent) => {
+      const state: HistoryState = e.state ?? parseURL();
+      setCurrentPage(state.page);
+      setSelectedProjectId(state.projectId);
+    };
+    window.addEventListener('popstate', onPopState);
 
-  const handleProjectClick = (projectId: string) => {
+    // 把目前狀態寫進 history（replace，不新增一筆）
+    const path = toPath(initial.page, initial.projectId);
+    history.replaceState({ page: initial.page, projectId: initial.projectId }, '', path);
+
+    return () => window.removeEventListener('popstate', onPopState);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ── 導航函式：更新 state + pushState ───────────────────────────────────
+  const handleNavigate = useCallback((page: string) => {
+    if (!['home', 'about', 'contact'].includes(page)) return;
+    const p = page as Page;
+    const projectId = p === 'home' ? null : selectedProjectId;
+    const newProjectId = p === 'home' ? null : null; // home 時清除
+    setCurrentPage(p);
+    setSelectedProjectId(newProjectId);
+    history.pushState({ page: p, projectId: null }, '', toPath(p, null));
+  }, [selectedProjectId]);
+
+  const handleProjectClick = useCallback((projectId: string) => {
     setSelectedProjectId(projectId);
     setCurrentPage('project');
-  };
+    history.pushState({ page: 'project', projectId }, '', toPath('project', projectId));
+  }, []);
 
   return (
     <div className="bg-white min-h-screen font-sans text-neutral-900 selection:bg-neutral-200">
@@ -53,7 +98,7 @@ export default function App() {
 
           {currentPage === 'project' && selectedProjectId && (
             <motion.div
-              key="project"
+              key={`project-${selectedProjectId}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -67,7 +112,14 @@ export default function App() {
           )}
 
           {currentPage === 'about' && (
-            <About />
+            <motion.div
+              key="about"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <About />
+            </motion.div>
           )}
 
           {currentPage === 'contact' && (

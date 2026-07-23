@@ -1,0 +1,1330 @@
+/* ================================================================
+   ofiii CTV Case Study — dark-theme styles
+   Class prefix: oc-   (ofiii-ctv)
+   Mirrors the structural patterns of litv-case-study.css
+   but with dark-mode tokens.
+   Imported by: src/components/projects/OfiiiCtvProject.tsx
+   ================================================================ */
+
+/* ── Design tokens ── */
+.ofiii-cs-page {
+  /* Accent — uses project's existing #ff0055 pink-red */
+  --oc-pink: #ff0055;
+  --oc-pink-soft: #ff4488;
+  /* Backgrounds */
+  --oc-bg: #222222;
+  --oc-bg-2: #1a1a1a;
+  --oc-bg-3: #232323;
+  /* Text */
+  --oc-ink: #ffffff;
+  --oc-ink-2: rgba(255, 255, 255, 0.82);
+  --oc-muted: rgba(255, 255, 255, 0.52);
+  --oc-muted-2: rgba(255, 255, 255, 0.35);
+  /* Borders */
+  --oc-rule: rgba(255, 255, 255, 0.09);
+  background: var(--oc-bg);
+  color: var(--oc-ink);
+  /* Font, smoothing, reveal animation → cs-base.css */
+}
+
+/* ── Top bar ── */
+.oc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(34, 34, 34, 0.82);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--oc-rule);
+  padding: 14px 0;
+}
+
+.oc-topbar a,
+.oc-topbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--oc-muted);
+  font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color .2s, gap .2s;
+}
+
+.oc-topbar a:hover,
+.oc-topbar button:hover {
+  color: var(--oc-ink);
+  gap: 12px;
+}
+
+/* ── Hero ── */
+.oc-hero {
+  padding-top: 56px;
+  padding-bottom: 0;
+}
+
+.oc-eyebrow {
+  color: var(--oc-muted);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  margin: 0 0 28px;
+}
+
+.oc-hero h1 {
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 64px;
+}
+
+.oc-hero-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--oc-bg);
+}
+
+.oc-hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 110% at 70% 50%, var(--oc-pink) 0%, var(--oc-pink) 38%, transparent 65%);
+  opacity: 0.9;
+  z-index: 0;
+}
+
+.oc-hero-stage img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.oc-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.oc-brand-mark {
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+  background: var(--oc-pink);
+  color: white;
+  font-weight: 700;
+  font-size: 30px;
+  display: grid;
+  place-items: center;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.oc-brand-name {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* ── Meta row colours ── */
+.ofiii-cs-page .cs-meta .cs-label {
+  color: var(--oc-muted);
+}
+
+.ofiii-cs-page .cs-meta .cs-value {
+  color: var(--oc-ink);
+}
+
+.ofiii-cs-page .cs-meta .cs-value .sub {
+  color: var(--oc-muted);
+}
+
+/* ── Sections ── */
+.oc-s {
+  padding-block: var(--cs-section-gap);
+}
+
+.oc-s.oc-s--last {
+  padding-bottom: var(--cs-section-gap);
+}
+
+/* ── Typography — colours for cs-base classes ── */
+/* cs-h2 structure → cs-base.css; ofiii uses larger bottom margin */
+.ofiii-cs-page .cs-h2 {
+  --cs-h2-mb: 32px;
+}
+
+
+.ofiii-cs-page .cs-eyebrow {
+  color: var(--oc-muted);
+}
+
+.ofiii-cs-page .cs-lead {
+  color: var(--oc-ink-2);
+}
+
+.ofiii-cs-page .cs-hl {
+  color: var(--oc-pink-soft);
+}
+
+/* ── 02 Background ── */
+.oc-bg-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.oc-bg-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.oc-bg-list li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.oc-bg-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--oc-ink);
+}
+
+.oc-bg-list h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.oc-bg-list p {
+  font-size: 16px;
+  color: var(--oc-ink-2);
+  line-height: 1.85;
+  margin: 0;
+}
+
+.oc-bg-screen {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--oc-rule);
+}
+
+.oc-bg-screen img {
+  width: 100%;
+  height: 100%;
+  object-position: right center;
+  transform-origin: right center;
+}
+
+/* ── 03 Team ── */
+.oc-team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.oc-team-bubbles {
+  display: grid;
+  gap: 28px;
+}
+
+.oc-bubble-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.oc-bubble {
+  background: var(--oc-pink);
+  color: white;
+  border-radius: 999px;
+  width: clamp(110px, 14vw, 160px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-size: clamp(14px, 1.2vw, 17px);
+  flex-shrink: 0;
+  text-align: center;
+  padding: 8px;
+}
+
+.oc-role-icons {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.oc-role-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--oc-ink-2);
+  font-size: 13px;
+}
+
+.oc-role-icon .ic {
+  width: 28px;
+  height: 28px;
+  background: white;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='4' fill='black'/><path d='M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8' fill='black'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='4' fill='black'/><path d='M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8' fill='black'/></svg>") center/contain no-repeat;
+}
+
+.oc-role-icon .ic.is-lead {
+  background: var(--oc-pink-soft);
+}
+
+.oc-team-text h2 {
+  margin-bottom: 28px;
+}
+
+.oc-team-text .oc-lead {
+  margin-bottom: 24px;
+}
+
+.oc-team-text ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--oc-ink-2);
+  font-size: 16px;
+  line-height: 2;
+}
+
+.oc-team-text ul ul {
+  padding-left: 24px;
+  margin-top: 6px;
+}
+
+.oc-team-text strong.oc-hl {
+  color: var(--oc-pink-soft);
+  font-weight: 500;
+}
+
+/* ── 04 Competitor ── */
+.oc-comp-card {
+  margin-top: 48px;
+  background: #fff;
+  color: #1a1a1a;
+  --cs-ink-2: #444;
+  border-radius: 16px;
+  padding: clamp(24px, 4vw, 40px);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.oc-comp-card .compare {
+  display: grid;
+  grid-template-columns: 72px repeat(3, 1fr);
+  min-width: 520px;
+}
+
+.oc-comp-card .compare-head {
+  display: contents;
+}
+
+.oc-comp-card .compare-row {
+  display: contents;
+}
+
+
+.oc-comp-card .compare-head {
+  text-align: center;
+  padding: 0 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oc-comp-card .compare-head .logo img {
+  max-height: 48px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.oc-comp-card .compare-divider {
+  grid-column: 1 / -1;
+  border: none;
+  border-top: 1px solid #000;
+  margin: 0;
+}
+
+.oc-comp-card .compare-row .rowlabel {
+  font-weight: 800;
+  font-size: 17px;
+  color: #1a1a1a;
+  display: flex;
+  align-items: flex-start;
+  padding: 28px 16px;
+}
+
+.oc-comp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 720px;
+}
+
+.oc-comp-table th,
+.oc-comp-table td {
+  padding: 18px 20px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.oc-comp-table thead th {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.oc-comp-table thead th img {
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.oc-comp-table .row-label {
+  font-weight: 700;
+  width: 80px;
+  color: #444;
+  font-size: 18px;
+}
+
+.oc-comp-table tr+tr td,
+.oc-comp-table tr+tr th {
+  border-top: 1px solid #e0e0e0;
+}
+
+
+.oc-comp-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.oc-comp-logo.is-yt {
+  color: #FF0000;
+}
+
+.oc-yt-mark {
+  background: #FF0000;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── 05 Market ── */
+.oc-market-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+
+.oc-market-card .oc-card-label {
+  color: var(--oc-ink-2);
+  font-size: 16px;
+  margin: 0 0 32px;
+}
+
+.oc-market-card .oc-card-label::before {
+  content: "•";
+  color: var(--oc-ink);
+  margin-right: 8px;
+}
+
+/* Bar chart */
+.oc-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  height: 220px;
+}
+
+.oc-bar {
+  width: 44px;
+  background: var(--oc-pink);
+  position: relative;
+  border-radius: 2px 2px 0 0;
+}
+
+.oc-bar.is-dim {
+  background: #666;
+}
+
+.oc-bar::before {
+  content: attr(data-pct);
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.oc-bar::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--oc-ink-2);
+}
+
+.oc-bar-axis {
+  border-bottom: 1px solid #555;
+  padding-bottom: 28px;
+  margin-top: -1px;
+}
+
+/* Pie chart */
+.oc-pie-wrap {
+  position: relative;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.oc-market-headline {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.oc-market-headline .pct {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--oc-pink-soft);
+}
+
+
+.oc-pie-legend {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  color: var(--oc-ink-2);
+}
+
+.oc-pie-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oc-pie-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.oc-pie-legend .l1 i {
+  background: var(--oc-pink);
+}
+
+.oc-pie-legend .l2 i {
+  background: #c0607a;
+}
+
+.oc-pie-legend .l3 i {
+  background: #555;
+}
+
+/* Age card */
+.oc-age-card {
+  text-align: center;
+}
+
+.oc-age-num {
+  margin: 32px 0 36px;
+}
+
+.oc-age-gender {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.oc-gender {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--oc-ink-2);
+}
+
+.oc-gender-icon {
+  width: 60px;
+  height: 60px;
+  background: white;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='4' fill='black'/><path d='M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8' fill='black'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='4' fill='black'/><path d='M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8' fill='black'/></svg>") center/contain no-repeat;
+}
+
+.oc-gt {
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--oc-muted);
+}
+
+/* ── 06 Survey ── */
+.oc-survey-chart {
+  margin-top: 56px;
+  background: var(--oc-bg-2);
+  border-radius: 12px;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 40px);
+  overflow-x: auto;
+}
+
+.oc-survey-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1.5vw, 22px);
+  height: 320px;
+  min-width: 760px;
+  border-bottom: 1px solid #555;
+  position: relative;
+}
+
+.oc-survey-bar {
+  flex: 1;
+  background: var(--oc-pink);
+  position: relative;
+  min-width: 40px;
+  border-radius: 2px 2px 0 0;
+}
+
+.oc-survey-bar.is-dim {
+  background: #6a6a6a;
+}
+
+.oc-survey-bar::before {
+  content: attr(data-pct);
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.oc-survey-bar .lbl {
+  display: none;
+}
+
+.oc-survey-bar .lbl.is-yt {
+  color: #ff4444;
+}
+
+.oc-survey-bar .annot {
+  position: absolute;
+  top: -64px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--oc-pink-soft);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.oc-survey-logos {
+  display: flex;
+  gap: clamp(10px, 1.5vw, 22px);
+  min-width: 760px;
+  margin-top: 16px;
+}
+
+.oc-survey-logo-cell {
+  flex: 1;
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oc-survey-logo-cell img {
+  max-height: 22px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.oc-survey-logo-cell span {
+  font-size: 11px;
+  color: var(--oc-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.oc-survey-foot {
+  margin-top: 32px;
+  text-align: right;
+  color: var(--oc-muted);
+  font-size: 13px;
+}
+
+/* ── Image embeds ── */
+.oc-embed {
+  margin-top: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--oc-bg);
+}
+
+.oc-embed img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── UI compare (10-UIDesign) ── */
+.oc-ui-compare {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.oc-ui-compare img {
+  border-radius: 8px;
+}
+
+.oc-col-note h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.oc-col-note p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--oc-ink-2);
+  margin: 0;
+}
+
+.oc-col-note img {
+  max-width: 160px;
+  margin-top: 24px;
+}
+
+.oc-arrow-down {
+  text-align: center;
+  margin-top: 64px;
+  color: var(--oc-ink-2);
+}
+
+.oc-arrow-down .arrow {
+  width: 40px;
+  height: 40px;
+  border-right: 2px solid var(--oc-ink);
+  border-bottom: 2px solid var(--oc-ink);
+  transform: rotate(45deg);
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.oc-arrow-down .oc-arrow-label {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ── Sub-section wrapper (inside section 10 介面設計) ─────── */
+.oc-sub {
+  margin-top: 72px;
+}
+
+.oc-sub-title {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--oc-ink);
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--oc-rule);
+}
+
+/* ── Section 11 Home Annotation layout ─────────────────────── */
+.oc-home-anno {
+  display: grid;
+  grid-template-columns: 60% 1fr;
+  gap: 48px;
+  margin-top: 48px;
+  align-items: stretch;
+}
+
+.oc-home-screen {
+  margin: 0;
+}
+
+.oc-screen-chip {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.oc-home-screen img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.oc-home-notes {
+  position: relative;
+  overflow: visible;
+}
+
+.oc-home-note {
+  position: absolute;
+  width: 100%;
+}
+
+.oc-home-note::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: -48px;
+  width: 44px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.oc-home-note::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: -52px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Vertical positions matching Figma proportions (% of image height) */
+.oc-note-1 {
+  top: 1%;
+}
+
+.oc-note-2 {
+  top: 12%;
+}
+
+.oc-note-3 {
+  top: 30%;
+}
+
+.oc-note-4 {
+  top: 53%;
+}
+
+.oc-note-5 {
+  top: 95%;
+}
+
+.oc-note-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+.oc-vod-note .oc-note-label {
+  text-align: right;
+}
+
+.oc-note-card {
+  background: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #fff;
+}
+
+.oc-note-card p {
+  margin: 0 0 8px;
+}
+
+.oc-note-card p:last-child {
+  margin-bottom: 0;
+}
+
+.oc-note-hl {
+  color: var(--oc-pink-soft);
+}
+
+.oc-note-list {
+  margin: 8px 0 0;
+  padding-left: 1.3em;
+  list-style: disc;
+}
+
+.oc-note-list li {
+  margin-bottom: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.oc-note-img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ── Player VOD: image + note below ──────────────────────────── */
+.oc-player-vod-wrap {
+  margin-top: 48px;
+}
+
+.oc-player-vod-wrap>img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.oc-player-note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+  padding: 0 80px;
+  position: relative;
+}
+
+/* 垂直指引線往上指向圖片 — 調 left % 移動水平位置 */
+.oc-player-note::before {
+  content: '';
+  position: absolute;
+  left: 18%;
+  width: 1px;
+  height: 30px;
+  transform: translateY(-100%);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.oc-player-note::after {
+  content: '';
+  position: absolute;
+  left: calc(18% - 3px);
+  top: calc(9px - 44px - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* ── VOD Detail Annotation layout (mirrored: notes left, image right) ─ */
+.oc-vod-anno {
+  display: grid;
+  grid-template-columns: 1fr 60%;
+  gap: 48px;
+  margin-top: 48px;
+  align-items: stretch;
+}
+
+.oc-vod-side {
+  display: flex;
+  flex-direction: column;
+}
+
+.oc-vod-notes {
+  flex: 1;
+  position: relative;
+  overflow: visible;
+}
+
+.oc-vod-screen {
+  margin: 0;
+}
+
+.oc-vod-screen img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+}
+
+.oc-vod-note {
+  position: absolute;
+  width: 100%;
+}
+
+/* Connector lines pointing RIGHT toward image */
+.oc-vod-note::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: -48px;
+  width: 44px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.oc-vod-note::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: -52px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.oc-vod-note-1 {
+  top: 20%;
+}
+
+.oc-vod-note-2 {
+  top: 66%;
+}
+
+@media (max-width: 768px) {
+  .oc-vod-anno {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .oc-vod-screen {
+    order: 1;
+  }
+
+  .oc-vod-side {
+    order: 2;
+  }
+
+  .oc-vod-notes {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .oc-vod-note {
+    position: static;
+  }
+
+  .oc-vod-note::before,
+  .oc-vod-note::after {
+    display: none;
+  }
+
+  .oc-player-note::before,
+  .oc-player-note::after {
+    display: none;
+  }
+}
+
+/* Mobile: stacked */
+@media (max-width: 768px) {
+  .oc-home-anno {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .oc-home-notes {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .oc-home-note {
+    position: static;
+  }
+
+  .oc-home-note::before,
+  .oc-home-note::after {
+    display: none;
+  }
+
+  .oc-note-4 {
+    display: none;
+  }
+}
+
+/* ── Player 六種狀態 grid ─────────────────────────────────────── */
+.oc-states-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.oc-state-item img {
+  width: 100%;
+  display: block;
+}
+
+.oc-state-label {
+  font-size: 13px;
+  color: var(--oc-muted);
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 640px) {
+  .oc-states-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Two-col image + note ── */
+.oc-two-col {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  margin-top: 40px;
+}
+
+/* ── Ad behavior (16-AdBehavior) ── */
+.oc-ad-card {
+  margin-top: 32px;
+  background: var(--oc-bg-2);
+  border-radius: 12px;
+  padding: clamp(24px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 2.4fr 1fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.oc-ad-card.is-alt {
+  grid-template-columns: 2.4fr 0.8fr;
+}
+
+.oc-ad-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.oc-ad-points {
+  background: var(--oc-bg-3);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 28px;
+  font-size: 15px;
+  color: var(--oc-ink-2);
+  line-height: 1.9;
+}
+
+.oc-ad-points ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.oc-ad-points strong {
+  color: var(--oc-ink);
+  font-weight: 700;
+}
+
+.oc-toast {
+  background: #2f2f2f;
+  border: 1px solid var(--oc-rule);
+  color: var(--oc-ink);
+  border-radius: 18px;
+  padding: 14px 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 280px;
+  margin: 0 0 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ── 17 Reflection ── */
+.oc-reflection {
+  margin-top: 40px;
+  font-size: 17px;
+  line-height: 2.05;
+  color: var(--oc-ink);
+  max-width: 90ch;
+}
+
+.oc-reflection-tag {
+  display: inline-block;
+  background: var(--oc-bg-3);
+  border: 1px solid var(--oc-rule);
+  color: var(--oc-ink);
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+/* ── Next Project ── */
+.oc-next-project {
+  display: block;
+  margin-top: clamp(80px, 12vw, 140px);
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  background: #111;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.oc-next-project img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
+  transition: filter .4s, transform .6s;
+  display: block;
+}
+
+.oc-next-project:hover img {
+  filter: brightness(0.55);
+  transform: scale(1.02);
+}
+
+.oc-next-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--oc-ink);
+}
+
+.oc-next-label {
+  color: #ffd400;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+
+.oc-next-name {
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 700;
+  margin: 0 0 28px;
+  letter-spacing: -0.01em;
+}
+
+.oc-next-cta {
+  font-size: clamp(18px, 1.6vw, 22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: gap .25s, border-color .25s;
+}
+
+.oc-next-project:hover .oc-next-cta {
+  gap: 18px;
+  border-color: white;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .oc-meta {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .oc-bg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oc-team-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .oc-market-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .oc-ui-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .oc-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .oc-bars {
+    height: 180px;
+  }
+
+  .oc-ad-card,
+  .oc-ad-card.is-alt {
+    grid-template-columns: 1fr;
+  }
+
+  .oc-next-project {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .oc-hero h1 {
+    margin-bottom: 40px;
+  }
+
+  .oc-brand-mark {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+
+  .oc-hero-brand {
+    gap: 14px;
+  }
+}
